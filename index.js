@@ -1,11 +1,14 @@
-const PI = 3.14;
-let radius, circumference;
+const dcbtn = document.getElementById("dec");
+const resbtn = document.getElementById("res");
+const icbtn = document.getElementById("inc");
+const label = document.getElementById("num");
 
-document.getElementById("mySubmit").onclick = function () {
-  radius = Number(document.getElementById("my Text").value);
-  circumference = 2 * PI * radius;
-  document.getElementById("myh3").textContent = circumference;
+icbtn.onclick = function () {
+  label.textContent++;
 };
-
-let input = window.prompt(`enter radius: like pi:${PI}`);
-document.getElementById("myh3").textContent = Number(input) * PI * 2;
+dcbtn.onclick = function () {
+  label.textContent--;
+};
+resbtn.onclick = function () {
+  label.textContent = 0;
+};
