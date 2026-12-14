@@ -1,14 +1,6 @@
-const dcbtn = document.getElementById("dec");
-const resbtn = document.getElementById("res");
-const icbtn = document.getElementById("inc");
-const label = document.getElementById("num");
+const x = document.getElementById("num");
+const btn = document.getElementById("rol");
 
-icbtn.onclick = function () {
-  label.textContent++;
-};
-dcbtn.onclick = function () {
-  label.textContent--;
-};
-resbtn.onclick = function () {
-  label.textContent = 0;
+btn.onclick = function () {
+  x.textContent = Math.floor(Math.random() * 6) + 1;
 };
