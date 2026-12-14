@@ -1,18 +1,24 @@
-const x = document.getElementById("check");
-const y = document.getElementById("rad");
-const label = document.getElementById("checkboxBtn");
-const label1 = document.getElementById("radioBtn");
-const btn = document.getElementById("rol");
+const i = document.getElementById("in");
+const o = document.getElementById("out");
+const b = document.getElementById("btn");
 
-btn.onclick = function () {
-  if (x.checked) {
-    label.textContent = `checked checkbox`;
-  } else {
-    label.textContent = `unchecked checkbox`;
+b.onclick = function () {
+  let marks = i.value,
+    letterGrade;
+
+  switch (true) {
+    case marks >= 90:
+      letterGrade = `A`;
+      break;
+    case marks >= 70:
+      letterGrade = `B`;
+      break;
+    case marks >= 50:
+      letterGrade = `C`;
+      break;
+    default:
+      letterGrade = `F`;
+      break;
   }
-  if (y.checked) {
-    label1.textContent = `checked radio`;
-  } else {
-    label1.textContent = `unchecked radio`;
-  }
+  o.textContent = letterGrade;
 };
