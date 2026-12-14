@@ -1,24 +1,23 @@
-const i = document.getElementById("in");
-const o = document.getElementById("out");
-const b = document.getElementById("btn");
+let username = `  Chirag Garg   `;
 
-b.onclick = function () {
-  let marks = i.value,
-    letterGrade;
+console.log(username.trim());
 
-  switch (true) {
-    case marks >= 90:
-      letterGrade = `A`;
-      break;
-    case marks >= 70:
-      letterGrade = `B`;
-      break;
-    case marks >= 50:
-      letterGrade = `C`;
-      break;
-    default:
-      letterGrade = `F`;
-      break;
-  }
-  o.textContent = letterGrade;
-};
+console.log(username.charAt(4));
+console.log(username.indexOf("i"));
+console.log(username.lastIndexOf("a"));
+
+console.log(username.toLowerCase());
+console.log(username.toUpperCase());
+
+console.log(username.length);
+console.log(username.repeat(7));
+
+console.log(username.startsWith(" "));
+console.log(username.startsWith("C"));
+
+console.log(username.endsWith("D"));
+console.log(username.includes("D"));
+
+console.log(username.replaceAll("a", "D"));
+console.log(username.padStart(20, "0"));
+console.log(username.padEnd(20, "0"));
