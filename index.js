@@ -1,15 +1,19 @@
-const food1 = "pizza";
-const food2 = "ramen";
-const food3 = "burger";
-const food4 = "sushi";
+const i = document.getElementById("in");
+const btn = document.getElementById("btn");
+const ot = document.getElementById("text");
+const oi = document.getElementById("images");
 
-// ...rest operator can be used to bunder arguments inside a function and accept any number of arguments
-// Opposite of unpacking ( spread operator).
-// it makes a list out of them
+btn.onclick = function () {
+  let x = i.value;
+  let values = [];
+  let images = [];
 
-function openFridge(...foods) {
-  console.log(...foods); // spread operator here.
-  console.log(foods);
-}
+  for (let j = 0; j < x; ++j) {
+    let random = Math.floor(Math.random() * 6) + 1;
+    values.push(random);
+    images.push(`<img src="dice_images/${random}.png" alt="Dice: ${random}">`);
+  }
 
-openFridge(food1, food2, food3, food4);
+  ot.textContent = `dice: ${values.join(", ")}`;
+  oi.innerHTML = images.join("");
+};
