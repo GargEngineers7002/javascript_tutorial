@@ -1,10 +1,15 @@
-let fruits = ["apple", "banana", "cherry", "date", "elderberry"];
-let vegetables = ["asparagus", "broccoli", "carrot", "daikon", "eggplant"];
+const food1 = "pizza";
+const food2 = "ramen";
+const food3 = "burger";
+const food4 = "sushi";
 
-// spread operator to combine 2 arrays and maek a new array with the combined elements
-// spread operator just unpacks the elements
-// unpacking from python
+// ...rest operator can be used to bunder arguments inside a function and accept any number of arguments
+// Opposite of unpacking ( spread operator).
+// it makes a list out of them
 
-let foods = [...fruits, ...vegetables, "eggs", "milk"];
+function openFridge(...foods) {
+  console.log(...foods); // spread operator here.
+  console.log(foods);
+}
 
-console.log(foods);
+openFridge(food1, food2, food3, food4);
