@@ -1,21 +1,10 @@
 let fruits = ["apple", "banana", "cherry", "date", "elderberry"];
+let vegetables = ["asparagus", "broccoli", "carrot", "daikon", "eggplant"];
 
-console.log(fruits);
+// spread operator to combine 2 arrays and maek a new array with the combined elements
+// spread operator just unpacks the elements
+// unpacking from python
 
-fruits.shift();
-console.log(fruits);
+let foods = [...fruits, ...vegetables, "eggs", "milk"];
 
-fruits.unshift("mango");
-console.log(fruits);
-
-fruits.pop();
-console.log(fruits);
-
-fruits.push("blackberry");
-console.log(fruits);
-
-fruits.sort().reverse();
-
-for (let fruit of fruits) {
-  console.log(fruit);
-}
+console.log(foods);
