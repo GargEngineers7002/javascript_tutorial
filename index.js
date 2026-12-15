@@ -1,28 +1,21 @@
-const min = 1;
-const max = 100;
-const answer = Math.floor(Math.random() * (max - min + 1)) + 1;
-console.log(answer);
+let fruits = ["apple", "banana", "cherry", "date", "elderberry"];
 
-let attempts = 0,
-  guess,
-  running = true;
+console.log(fruits);
 
-while (running) {
-  guess = Number(window.prompt(`Enter number between ${min} - ${max}`));
+fruits.shift();
+console.log(fruits);
 
-  if (isNaN(guess)) {
-    window.alert("Enter a valid number");
-  } else if (guess < min || guess > max) {
-    window.alert("Enter a valid number within the range");
-  } else {
-    attempts++;
-    if (guess > answer) {
-      window.alert("Too high");
-    } else if (guess < answer) {
-      window.alert("Too low");
-    } else {
-      running = false;
-      window.alert(`you got it in ${attempts} attempts`);
-    }
-  }
+fruits.unshift("mango");
+console.log(fruits);
+
+fruits.pop();
+console.log(fruits);
+
+fruits.push("blackberry");
+console.log(fruits);
+
+fruits.sort().reverse();
+
+for (let fruit of fruits) {
+  console.log(fruit);
 }
