@@ -1,19 +1,12 @@
-const i = document.getElementById("in");
-const btn = document.getElementById("btn");
-const ot = document.getElementById("text");
-const oi = document.getElementById("images");
+// callback functions = just functions that are passed as an argument to another function and then called inside that function
 
-btn.onclick = function () {
-  let x = i.value;
-  let values = [];
-  let images = [];
+sum(displayPage, 1, 2);
 
-  for (let j = 0; j < x; ++j) {
-    let random = Math.floor(Math.random() * 6) + 1;
-    values.push(random);
-    images.push(`<img src="dice_images/${random}.png" alt="Dice: ${random}">`);
-  }
+function sum(callback, x, y) {
+  let result = x + y;
+  callback(result);
+}
 
-  ot.textContent = `dice: ${values.join(", ")}`;
-  oi.innerHTML = images.join("");
-};
+function displayPage(result) {
+  document.getElementById("text").textContent = result;
+}
