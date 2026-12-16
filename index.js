@@ -1,59 +1,28 @@
-// .filter() method creates a new array with all elements that pass the test implemented by the provided function.
+// .reduce() = reduces the elements of an array
+//              to a single value.
 
-let numbers = [1, 2, 3, 4, 5, 6];
-let evens = numbers.filter(isEven);
-let odds = numbers.filter(isOdd);
+const numbers = [1, 2, 4, 10];
+const total = numbers.reduce(sum);
 
-console.log(numbers);
-console.log(evens);
-console.log(odds);
+console.log(`$${total.toFixed(2)}`);
 
-function isOdd(element) {
-  return element & 1;
-}
-
-function isEven(element) {
-  return !isOdd(element);
+function sum(accumulator, element) {
+  return accumulator + element;
 }
 
 // Second Example:
 
-const ages = [32, 33, 16, 40];
-const adults = ages.filter(isAdult);
-const children = ages.filter(isChild);
+const grades = [87, 64, 96, 92, 88, 99];
+const mx = grades.reduce(maximum);
+const mn = grades.reduce(minimum);
 
-console.log(ages);
-console.log(adults);
-console.log(children);
+console.log(grades);
+console.log(mx);
+console.log(mn);
 
-function isAdult(element) {
-  return element >= 18;
+function maximum(accumulator, element) {
+  return Math.max(accumulator, element);
 }
-
-function isChild(element) {
-  return element < 18;
-}
-
-// Third Example:
-
-const words = [
-  "spray",
-  "limit",
-  "elite",
-  "exuberant",
-  "destruction",
-  "present",
-];
-const shortWords = words.filter(getShortWords);
-const longWords = words.filter(getLongWords);
-
-console.log(shortWords);
-console.log(longWords);
-
-function getShortWords(element) {
-  return element.length < 6;
-}
-
-function getLongWords(element) {
-  return element.length >= 6;
+function minimum(accumulator, element) {
+  return Math.min(accumulator, element);
 }
