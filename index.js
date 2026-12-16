@@ -1,43 +1,59 @@
-// .map() The map() method creates a new array populated with the results
-// of calling a provided function on every element in the calling array.
+// .filter() method creates a new array with all elements that pass the test implemented by the provided function.
 
-const numbers = [1, 2, 3, 4, 5];
-const squares = numbers.map(square);
+let numbers = [1, 2, 3, 4, 5, 6];
+let evens = numbers.filter(isEven);
+let odds = numbers.filter(isOdd);
 
 console.log(numbers);
-console.log(squares);
+console.log(evens);
+console.log(odds);
 
-function square(element) {
-  return Math.pow(element, 2);
+function isOdd(element) {
+  return element & 1;
+}
+
+function isEven(element) {
+  return !isOdd(element);
 }
 
 // Second Example:
 
-const students = ["John", "Jane", "Jack", "Jill"];
-const studentsUpper = students.map(uppercase);
-const studentsLower = students.map(lowercase);
+const ages = [32, 33, 16, 40];
+const adults = ages.filter(isAdult);
+const children = ages.filter(isChild);
 
-console.log(students);
-console.log(studentsUpper);
-console.log(studentsLower);
+console.log(ages);
+console.log(adults);
+console.log(children);
 
-function uppercase(element) {
-  return element.toUpperCase();
+function isAdult(element) {
+  return element >= 18;
 }
 
-function lowercase(element) {
-  return element.toLowerCase();
+function isChild(element) {
+  return element < 18;
 }
 
-//Third Example:
+// Third Example:
 
-const dates = ["2023-01-01", "2023-02-01", "2023-03-01"];
-const formattedDates = dates.map(formatDates);
+const words = [
+  "spray",
+  "limit",
+  "elite",
+  "exuberant",
+  "destruction",
+  "present",
+];
+const shortWords = words.filter(getShortWords);
+const longWords = words.filter(getLongWords);
 
-console.log(dates);
-console.log(formattedDates);
+console.log(shortWords);
+console.log(longWords);
 
-function formatDates(element) {
-  const parts = element.split("-");
-  return `${parts[0]}/${parts[1]}/${parts[2]}`;
+function getShortWords(element) {
+  return element.length < 6;
+}
+
+function getLongWords(element) {
+  return element.length >= 6;
 }
