@@ -1,33 +1,43 @@
-// foreach() function is used to iterate over an array and execute a provided function once for each array element.
-//
-// The parameters that foreach() provides to the callback function are:
-// 1. currentValue: The current element being processed in the array.
-// 2. index (optional): The index of the current element being processed in the array.
-// 3. array (optional): The array that foreach() is being applied to.
+// .map() The map() method creates a new array populated with the results
+// of calling a provided function on every element in the calling array.
 
-let fruits = ["apple", "banana", "cherry"];
+const numbers = [1, 2, 3, 4, 5];
+const squares = numbers.map(square);
 
-fruits.forEach(uppercase);
-fruits.forEach(display);
+console.log(numbers);
+console.log(squares);
 
-fruits.forEach(lowercase);
-fruits.forEach(display);
-
-fruits.forEach(capitalize);
-fruits.forEach(display);
-
-function uppercase(element, index, array) {
-  array[index] = element.toUpperCase();
+function square(element) {
+  return Math.pow(element, 2);
 }
 
-function lowercase(element, index, array) {
-  array[index] = element.toLowerCase();
+// Second Example:
+
+const students = ["John", "Jane", "Jack", "Jill"];
+const studentsUpper = students.map(uppercase);
+const studentsLower = students.map(lowercase);
+
+console.log(students);
+console.log(studentsUpper);
+console.log(studentsLower);
+
+function uppercase(element) {
+  return element.toUpperCase();
 }
 
-function capitalize(element, index, array) {
-  array[index] = element.charAt(0).toUpperCase() + element.slice(1);
+function lowercase(element) {
+  return element.toLowerCase();
 }
 
-function display(element) {
-  console.log(element);
+//Third Example:
+
+const dates = ["2023-01-01", "2023-02-01", "2023-03-01"];
+const formattedDates = dates.map(formatDates);
+
+console.log(dates);
+console.log(formattedDates);
+
+function formatDates(element) {
+  const parts = element.split("-");
+  return `${parts[0]}/${parts[1]}/${parts[2]}`;
 }
