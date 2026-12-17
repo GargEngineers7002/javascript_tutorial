@@ -1,29 +1,19 @@
-// this = reference to the object where this is used
-//        (The object depends on the immediate context where this is used)
-//        person.name = this.name
+// constructor: a special method for defining the properties and methods of objects.
 
-const person = {
-  firstName: "Chirag",
-  lastName: "Garg",
-  age: 19,
-  isEmployed: true,
-  sayHello: () => {
-    // does not work in arrow functions
-    // It references the global Window object.
-    console.log(`Hello, I'm ${this.firstName}`);
-  },
-  sayHelloFunc: function () {
-    // does work in normal functions
-    console.log(`Hello, I'm ${this.firstName}`);
-  },
-  old: function () {
-    console.log(`${person.firstName} is ${person.age} y/o`);
-  },
-};
+function Car(make, model, year, color) {
+  this.make = make;
+  this.model = model;
+  this.year = year;
+  this.color = color;
+  this.drive = function () {
+    console.log(`you drive the ${model}`);
+  };
+}
 
-person.sayHello();
-person.sayHelloFunc();
-person.old();
+const car1 = new Car("Ford", "mustang", 2024, "red");
 
-// window object
-console.log(this);
+console.log(car1.make);
+console.log(car1.model);
+console.log(car1.year);
+console.log(car1.color);
+car1.drive();
