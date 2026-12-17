@@ -1,63 +1,108 @@
-// super keyword: Used to call the constructor or access the properties
-// of the parent(Super class)
-// this = this object
-// super = the parent
+// getter = special method that makes a property readable
+// setter = special method that makes a property writeable
 
-class Animal {
-  constructor(name, age) {
-    this.name = name;
+class Rectangle {
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+  }
+
+  //input validation
+  set width(newWidth) {
+    if (newWidth > 0) {
+      this._width = newWidth;
+    } else {
+      console.error("width must be a possitive number");
+    }
+  }
+  set height(newHeight) {
+    if (newHeight > 0) {
+      this._height = newHeight;
+    } else {
+      console.error("height must be a possitive number");
+    }
+  }
+
+  //retrieval
+  get width() {
+    return this._width;
+  }
+  get height() {
+    return this._height;
+  }
+
+  // getters make new properties accessible without
+  // them being a property at all.
+  get area() {
+    return this._width * this._height;
+  }
+}
+
+const rectangle = new Rectangle(3, 4);
+
+// It will retain the previous value
+rectangle.width = -110;
+rectangle.height = "pizza";
+
+console.log(rectangle.width);
+console.log(rectangle.height);
+
+//Second Example:
+
+class Person {
+  constructor(firstName, lastName, age) {
+    this.firstName = firstName;
+    this.lastName = lastName;
     this.age = age;
   }
-  move(speed) {
-    console.log(`this ${this.name} moves at the speed of ${speed}mph`);
+
+  set firstName(newFirstName) {
+    if (typeof newFirstName == "string" && newFirstName.length > 0) {
+      this._firstName = newFirstName;
+    } else {
+      console.error("first name must be non-empty string");
+    }
   }
-}
-class Rabbit extends Animal {
-  constructor(name, age, runSpeed) {
-    super(name, age);
-    this.runSpeed = runSpeed;
+  set lastName(newLastName) {
+    if (typeof newLastName == "string" && newLastName.length > 0) {
+      this._lastName = newLastName;
+    } else {
+      console.error("last name must be non-empty string");
+    }
   }
-  run() {
-    console.log(`this ${this.name} runs.`);
-    super.move(this.runSpeed);
+  set age(newAge) {
+    if (newAge >= 0) {
+      this._age = newAge;
+    } else {
+      console.error("age must be non-negative number");
+    }
   }
-}
-class Fish extends Animal {
-  constructor(name, age, swimSpeed) {
-    super(name, age);
-    this.swimSpeed = swimSpeed;
+
+  get firstName() {
+    return this._firstName;
   }
-  swim() {
-    console.log(`this ${this.name} swims.`);
-    super.move(this.swimSpeed);
+  get lastName() {
+    return this._lastName;
   }
-}
-class Hawk extends Animal {
-  constructor(name, age, flySpeed) {
-    super(name, age);
-    this.flySpeed = flySpeed;
+  // the new property
+  get fullName() {
+    return this._firstName + " " + this._lastName;
   }
-  fly() {
-    console.log(`this ${this.name} flys.`);
-    super.move(this.flySpeed);
+  get age() {
+    return this._age;
   }
 }
 
-const rabbit = new Rabbit("rabbit", 1, 25);
-const fish = new Fish("fish", 1, 10);
-const hawk = new Hawk("hawk", 1, 100);
+const person = new Person(420, 69, "pizza");
 
-console.log(rabbit.name);
-console.log(rabbit.age);
-console.log(rabbit.runSpeed);
-rabbit.run();
+console.log(person.firstName);
+console.log(person.lastName);
+console.log(person.fullName);
+console.log(person.age);
 
-console.log(fish.name);
-console.log(fish.age);
-console.log(fish.swimSpeed);
-fish.swim();
+const person1 = new Person("chirag", "garg", 19);
 
-console.log(hawk.name);
-console.log(hawk.age);
-console.log(hawk.flySpeed);
-hawk.fly();
+console.log(person1.firstName);
+console.log(person1.lastName);
+console.log(person1.fullName);
+console.log(person1.age);
