@@ -1,44 +1,55 @@
-// static = keyword that defines a property of a class,
-// that belongs to the class rather than the object/instance of the class.
-// Class owns it, not the objects.
+// inheritance: allows a new class to inherit properties
+// from an old existing class(parent -> chile)
+// help with code reusability and method overriding
 
-class MathUtil {
-  static PI = 3.14159;
-  static getDiameter(radius) {
-    return radius * 2;
+class Animal {
+  alive = true;
+
+  eat() {
+    console.log(`This ${this.name} is eating`);
   }
-  static getCircumference(radius) {
-    return radius * 2 * this.PI;
-  }
-  static getArea(radius) {
-    return this.PI * radius * radius;
+  sleep() {
+    console.log(`This ${this.name} is sleeping`);
   }
 }
 
-console.log(MathUtil.PI);
-console.log(MathUtil.getDiameter(10));
-console.log(MathUtil.getCircumference(10));
-console.log(MathUtil.getArea(10));
+class Rabbit extends Animal {
+  name = "Rabbit";
 
-//second Example:
-
-class User {
-  static userCount = 0;
-  constructor(username) {
-    this.username = username;
-    User.userCount++;
+  run() {
+    console.log(`This ${this.name} is running`);
   }
-  static getUserCount() {
-    console.log(`There are ${User.userCount} users online`);
+}
+class Fish extends Animal {
+  name = "Fish";
+
+  swim() {
+    console.log(`This ${this.name} is swimming`);
+  }
+}
+class Hawk extends Animal {
+  name = "Hawk";
+
+  fly() {
+    console.log(`This ${this.name} is flying`);
   }
 }
 
-const user1 = new User("chirag");
-const user2 = new User("Patrick");
-const user3 = new User("Spongebob");
+const rabbit = new Rabbit();
+const fish = new Fish();
+const hawk = new Hawk();
 
-console.log(user1.username);
-console.log(user2.username);
-console.log(user3.username);
-console.log(User.userCount);
-User.getUserCount();
+console.log(rabbit.alive);
+rabbit.eat();
+rabbit.sleep();
+rabbit.run();
+
+console.log(fish.alive);
+fish.eat();
+fish.sleep();
+fish.swim();
+
+console.log(hawk.alive);
+hawk.eat();
+hawk.sleep();
+hawk.fly();
