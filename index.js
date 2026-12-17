@@ -1,19 +1,23 @@
-// constructor: a special method for defining the properties and methods of objects.
+// class: (ES6 feature) provides a structured and cleaner way to
+// work with objects compared to traditional constructor functions.
 
-function Car(make, model, year, color) {
-  this.make = make;
-  this.model = model;
-  this.year = year;
-  this.color = color;
-  this.drive = function () {
-    console.log(`you drive the ${model}`);
-  };
+class Product {
+  constructor(name, price) {
+    this.name = name;
+    this.price = price;
+  }
+
+  displayProduct() {
+    console.log(`Product: ${this.name}`);
+    console.log(`Price: ${this.price.toFixed(2)}`);
+  }
+
+  calculateTotal(salesTax) {
+    return this.price + this.price * salesTax;
+  }
 }
+const salesTax = 0.05;
 
-const car1 = new Car("Ford", "mustang", 2024, "red");
-
-console.log(car1.make);
-console.log(car1.model);
-console.log(car1.year);
-console.log(car1.color);
-car1.drive();
+const product1 = new Product("shirt", 19.99);
+product1.displayProduct();
+console.log(`Total Price: ${product1.calculateTotal(salesTax)}`);
