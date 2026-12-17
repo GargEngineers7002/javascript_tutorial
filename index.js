@@ -1,20 +1,29 @@
-// objects: A collection of properties and methods that represent a specific entity or concept in programming.
-// Can represent real world objects(people, products, places).
-// objects = {key: value,
-//            function()}
+// this = reference to the object where this is used
+//        (The object depends on the immediate context where this is used)
+//        person.name = this.name
 
 const person = {
   firstName: "Chirag",
   lastName: "Garg",
-  age: 30,
+  age: 19,
   isEmployed: true,
   sayHello: () => {
-    console.log("Hello, I'm Garg");
+    // does not work in arrow functions
+    // It references the global Window object.
+    console.log(`Hello, I'm ${this.firstName}`);
+  },
+  sayHelloFunc: function () {
+    // does work in normal functions
+    console.log(`Hello, I'm ${this.firstName}`);
+  },
+  old: function () {
+    console.log(`${person.firstName} is ${person.age} y/o`);
   },
 };
 
-console.log(person.firstName);
-console.log(person.lastName);
-console.log(person.age);
-console.log(person.isEmployed);
 person.sayHello();
+person.sayHelloFunc();
+person.old();
+
+// window object
+console.log(this);
