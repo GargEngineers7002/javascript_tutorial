@@ -1,70 +1,59 @@
-// Nested Objects: Objects inside of other Objects.
+// Arrays of Objects:
 
-const person = {
-  name: "Spongebob Squarepants",
-  age: 30,
-  isStudent: true,
-  hobbies: ["karate", "jellyfishing", "cooking"],
-  address: {
-    street: "124 Conch St.",
-    city: "Bikini Bottom",
-    country: "Int. Waters",
+const fruits = [
+  { name: "apple", color: "red", calories: 95 },
+  {
+    name: "banana",
+    color: "yellow",
+    calories: 105,
   },
-};
+  { name: "orange", color: "orange", calories: 62 },
+  {
+    name: "grape",
+    color: "purple",
+    calories: 62,
+  },
+  { name: "kiwi", color: "brown", calories: 42 },
+  {
+    name: "strawberry",
+    color: "red",
+    calories: 4,
+  },
+];
 
-console.log(person.name);
-console.log(person.age);
-console.log(person.isStudent);
-console.log(person.hobbies);
-console.log(person.address);
-console.log(person.address.city);
-console.log(person.address["city"]);
+console.log(fruits[0].name);
+console.log(fruits[1].color);
+console.log(fruits[2].calories);
 
-// property is a string("city") not just directly city.
-for (let property in person.address) {
-  console.log(person.address[property]);
-}
+fruits.push({
+  name: "watermelon",
+  color: "green",
+  calories: 85,
+});
 
-// Example 2:
+console.log(fruits);
 
-class Person {
-  constructor(name, age, ...address) {
-    this.name = name;
-    this.age = age;
-    this.address = new Address(...address);
-  }
-}
+fruits.pop();
 
-class Address {
-  constructor(street, city, country) {
-    this.street = street;
-    this.city = city;
-    this.country = country;
-  }
-}
+console.log(fruits);
 
-const person1 = new Person(
-  "Chirag",
-  19,
-  "124 Conch St.",
-  "Bikini Bottom",
-  "Int. Waters",
-);
-const person2 = new Person(
-  "Patrick",
-  37,
-  "126 Conch St.",
-  "Bikini Bottom",
-  "Int. Waters",
-);
-const person3 = new Person(
-  "SquidWard",
-  37,
-  "128 Conch St.",
-  "Bikini Bottom",
-  "Int. Waters",
+// remove certain range of elements
+fruits.splice(1, 2);
+
+// forEach()
+fruits.forEach((fruit) => console.log(fruit.name));
+
+// .map() function
+const fruitNames = fruits.map((fruit) => fruit.name);
+console.log(fruitNames);
+
+// filter method
+const lowCalFruits = fruits.filter((fruit) => fruit.calories < 50);
+console.log(lowCalFruits);
+
+//reduce method
+const maxFruit = fruits.reduce((max, fruit) =>
+  fruit.calories > max.calories ? fruit : max,
 );
 
-console.log(person1.address);
-console.log(person2.address);
-console.log(person3.address);
+console.log(maxFruit);
