@@ -1,108 +1,78 @@
-// getter = special method that makes a property readable
-// setter = special method that makes a property writeable
+// destructuring: extract values from arrays or objects and assign them to variables
+//                in a convenient way.
+//                []: for arrays
+//                {}: for objects
 
-class Rectangle {
-  constructor(width, height) {
-    this.width = width;
-    this.height = height;
-  }
+// Example 1:
+let a = 1;
+let b = 2;
 
-  //input validation
-  set width(newWidth) {
-    if (newWidth > 0) {
-      this._width = newWidth;
-    } else {
-      console.error("width must be a possitive number");
-    }
-  }
-  set height(newHeight) {
-    if (newHeight > 0) {
-      this._height = newHeight;
-    } else {
-      console.error("height must be a possitive number");
-    }
-  }
+console.log(a, b);
+[a, b] = [b, a];
+console.log(a, b);
 
-  //retrieval
-  get width() {
-    return this._width;
-  }
-  get height() {
-    return this._height;
-  }
+// Example 2:
+const colors = [
+  "red",
+  "green",
+  "blue",
+  "yellow",
+  "orange",
+  "purple",
+  "pink",
+  "brown",
+  "black",
+  "white",
+];
 
-  // getters make new properties accessible without
-  // them being a property at all.
-  get area() {
-    return this._width * this._height;
-  }
+console.log(colors);
+[colors[0], colors[1], colors[4]] = [colors[4], colors[0], colors[1]];
+console.log(colors);
+
+//Example:3
+const [first, second, third, ...extras] = colors;
+
+console.log(first);
+console.log(second);
+console.log(third);
+console.log(extras);
+
+//Example: 4
+
+const person1 = {
+  firstName: "chirag",
+  lastName: "Garg",
+  age: 19,
+  job: "quant",
+};
+const person2 = {
+  firstName: "Patrick",
+  lastName: "Star",
+  age: 30,
+};
+
+let { firstName, lastName, age, job } = person1;
+
+console.log(firstName);
+console.log(lastName);
+console.log(age);
+console.log(job);
+
+// Use parentheses because javascript mistakes rt as a code block.
+({ firstName, lastName, age, job = "Unemployed" } = person2);
+
+console.log(firstName);
+console.log(lastName);
+console.log(age);
+console.log(job);
+
+//Example 5:
+
+function displayPerson({ firstName, lastName, age, job = "Unemployed" }) {
+  console.log(`name: ${firstName} ${lastName}`);
+  console.log(`age: ${age}`);
+  console.log(`job: ${job}`);
 }
 
-const rectangle = new Rectangle(3, 4);
-
-// It will retain the previous value
-rectangle.width = -110;
-rectangle.height = "pizza";
-
-console.log(rectangle.width);
-console.log(rectangle.height);
-
-//Second Example:
-
-class Person {
-  constructor(firstName, lastName, age) {
-    this.firstName = firstName;
-    this.lastName = lastName;
-    this.age = age;
-  }
-
-  set firstName(newFirstName) {
-    if (typeof newFirstName == "string" && newFirstName.length > 0) {
-      this._firstName = newFirstName;
-    } else {
-      console.error("first name must be non-empty string");
-    }
-  }
-  set lastName(newLastName) {
-    if (typeof newLastName == "string" && newLastName.length > 0) {
-      this._lastName = newLastName;
-    } else {
-      console.error("last name must be non-empty string");
-    }
-  }
-  set age(newAge) {
-    if (newAge >= 0) {
-      this._age = newAge;
-    } else {
-      console.error("age must be non-negative number");
-    }
-  }
-
-  get firstName() {
-    return this._firstName;
-  }
-  get lastName() {
-    return this._lastName;
-  }
-  // the new property
-  get fullName() {
-    return this._firstName + " " + this._lastName;
-  }
-  get age() {
-    return this._age;
-  }
-}
-
-const person = new Person(420, 69, "pizza");
-
-console.log(person.firstName);
-console.log(person.lastName);
-console.log(person.fullName);
-console.log(person.age);
-
-const person1 = new Person("chirag", "garg", 19);
-
-console.log(person1.firstName);
-console.log(person1.lastName);
-console.log(person1.fullName);
-console.log(person1.age);
+displayPerson(person1);
+displayPerson(person2);
