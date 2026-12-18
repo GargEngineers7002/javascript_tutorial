@@ -1,78 +1,70 @@
-// destructuring: extract values from arrays or objects and assign them to variables
-//                in a convenient way.
-//                []: for arrays
-//                {}: for objects
+// Nested Objects: Objects inside of other Objects.
 
-// Example 1:
-let a = 1;
-let b = 2;
-
-console.log(a, b);
-[a, b] = [b, a];
-console.log(a, b);
-
-// Example 2:
-const colors = [
-  "red",
-  "green",
-  "blue",
-  "yellow",
-  "orange",
-  "purple",
-  "pink",
-  "brown",
-  "black",
-  "white",
-];
-
-console.log(colors);
-[colors[0], colors[1], colors[4]] = [colors[4], colors[0], colors[1]];
-console.log(colors);
-
-//Example:3
-const [first, second, third, ...extras] = colors;
-
-console.log(first);
-console.log(second);
-console.log(third);
-console.log(extras);
-
-//Example: 4
-
-const person1 = {
-  firstName: "chirag",
-  lastName: "Garg",
-  age: 19,
-  job: "quant",
-};
-const person2 = {
-  firstName: "Patrick",
-  lastName: "Star",
+const person = {
+  name: "Spongebob Squarepants",
   age: 30,
+  isStudent: true,
+  hobbies: ["karate", "jellyfishing", "cooking"],
+  address: {
+    street: "124 Conch St.",
+    city: "Bikini Bottom",
+    country: "Int. Waters",
+  },
 };
 
-let { firstName, lastName, age, job } = person1;
+console.log(person.name);
+console.log(person.age);
+console.log(person.isStudent);
+console.log(person.hobbies);
+console.log(person.address);
+console.log(person.address.city);
+console.log(person.address["city"]);
 
-console.log(firstName);
-console.log(lastName);
-console.log(age);
-console.log(job);
-
-// Use parentheses because javascript mistakes rt as a code block.
-({ firstName, lastName, age, job = "Unemployed" } = person2);
-
-console.log(firstName);
-console.log(lastName);
-console.log(age);
-console.log(job);
-
-//Example 5:
-
-function displayPerson({ firstName, lastName, age, job = "Unemployed" }) {
-  console.log(`name: ${firstName} ${lastName}`);
-  console.log(`age: ${age}`);
-  console.log(`job: ${job}`);
+// property is a string("city") not just directly city.
+for (let property in person.address) {
+  console.log(person.address[property]);
 }
 
-displayPerson(person1);
-displayPerson(person2);
+// Example 2:
+
+class Person {
+  constructor(name, age, ...address) {
+    this.name = name;
+    this.age = age;
+    this.address = new Address(...address);
+  }
+}
+
+class Address {
+  constructor(street, city, country) {
+    this.street = street;
+    this.city = city;
+    this.country = country;
+  }
+}
+
+const person1 = new Person(
+  "Chirag",
+  19,
+  "124 Conch St.",
+  "Bikini Bottom",
+  "Int. Waters",
+);
+const person2 = new Person(
+  "Patrick",
+  37,
+  "126 Conch St.",
+  "Bikini Bottom",
+  "Int. Waters",
+);
+const person3 = new Person(
+  "SquidWard",
+  37,
+  "128 Conch St.",
+  "Bikini Bottom",
+  "Int. Waters",
+);
+
+console.log(person1.address);
+console.log(person2.address);
+console.log(person3.address);
