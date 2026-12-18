@@ -1,59 +1,71 @@
-// Arrays of Objects:
+// sort(): Method use to sort elements of an array in place,
+//        Sorts elements as strings in lexicographical order, not alphabetical
+//        lexicographical= (alphabets + numbers + symbols) as strings
 
-const fruits = [
-  { name: "apple", color: "red", calories: 95 },
+let fruits = [
+  "Banana",
+  "Orange",
+  "Apple",
+  "Mango",
+  "Kiwi",
+  "Grapes",
+  "Pineapple",
+  "Papaya",
+  "Watermelon",
+  "Strawberry",
+];
+
+console.log("Before sorting: ", fruits);
+
+fruits.sort();
+
+console.log("After sorting: ", fruits);
+
+// Example 2:
+
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+numbers.sort();
+
+console.log("lexicographical sorting:", numbers);
+
+numbers.sort((a, b) => a - b);
+console.log("Normal sorting:", numbers);
+
+// Example 3:
+
+const people = [
   {
-    name: "banana",
-    color: "yellow",
-    calories: 105,
+    name: "John",
+    age: 30,
+    gpa: 3.5,
   },
-  { name: "orange", color: "orange", calories: 62 },
   {
-    name: "grape",
-    color: "purple",
-    calories: 62,
+    name: "Jane",
+    age: 25,
+    gpa: 3.8,
   },
-  { name: "kiwi", color: "brown", calories: 42 },
   {
-    name: "strawberry",
-    color: "red",
-    calories: 4,
+    name: "Bob",
+    age: 35,
+    gpa: 3.2,
+  },
+  {
+    name: "Alice",
+    age: 28,
+    gpa: 3.9,
   },
 ];
 
-console.log(fruits[0].name);
-console.log(fruits[1].color);
-console.log(fruits[2].calories);
+console.log("Before sorting: ", people);
 
-fruits.push({
-  name: "watermelon",
-  color: "green",
-  calories: 85,
-});
-
-console.log(fruits);
-
-fruits.pop();
-
-console.log(fruits);
-
-// remove certain range of elements
-fruits.splice(1, 2);
-
-// forEach()
-fruits.forEach((fruit) => console.log(fruit.name));
-
-// .map() function
-const fruitNames = fruits.map((fruit) => fruit.name);
-console.log(fruitNames);
-
-// filter method
-const lowCalFruits = fruits.filter((fruit) => fruit.calories < 50);
-console.log(lowCalFruits);
-
-//reduce method
-const maxFruit = fruits.reduce((max, fruit) =>
-  fruit.calories > max.calories ? fruit : max,
+// Normal usage of Sort updates the underlying object and chrome does not take a snapshot of the this big objects.
+console.log(
+  "Sorting on gpa:",
+  people.toSorted((person1, person2) => person1.gpa - person2.gpa),
 );
 
-console.log(maxFruit);
+console.log(
+  "Sorting on name:",
+  people.toSorted((a, b) => a.name.localeCompare(b.name)),
+);
