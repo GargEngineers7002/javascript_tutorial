@@ -1,71 +1,30 @@
-// sort(): Method use to sort elements of an array in place,
-//        Sorts elements as strings in lexicographical order, not alphabetical
-//        lexicographical= (alphabets + numbers + symbols) as strings
+// shuffle:
+// Fisher-Yates algorithm
 
-let fruits = [
-  "Banana",
-  "Orange",
-  "Apple",
-  "Mango",
-  "Kiwi",
-  "Grapes",
-  "Pineapple",
-  "Papaya",
-  "Watermelon",
-  "Strawberry",
+const cards = [
+  "A",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "J",
+  "Q",
+  "K",
 ];
 
-console.log("Before sorting: ", fruits);
+shuffle(cards);
 
-fruits.sort();
+console.log(cards);
 
-console.log("After sorting: ", fruits);
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; --i) {
+    const random = Math.floor(Math.random() * (i + 1));
 
-// Example 2:
-
-let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-
-numbers.sort();
-
-console.log("lexicographical sorting:", numbers);
-
-numbers.sort((a, b) => a - b);
-console.log("Normal sorting:", numbers);
-
-// Example 3:
-
-const people = [
-  {
-    name: "John",
-    age: 30,
-    gpa: 3.5,
-  },
-  {
-    name: "Jane",
-    age: 25,
-    gpa: 3.8,
-  },
-  {
-    name: "Bob",
-    age: 35,
-    gpa: 3.2,
-  },
-  {
-    name: "Alice",
-    age: 28,
-    gpa: 3.9,
-  },
-];
-
-console.log("Before sorting: ", people);
-
-// Normal usage of Sort updates the underlying object and chrome does not take a snapshot of the this big objects.
-console.log(
-  "Sorting on gpa:",
-  people.toSorted((person1, person2) => person1.gpa - person2.gpa),
-);
-
-console.log(
-  "Sorting on name:",
-  people.toSorted((a, b) => a.name.localeCompare(b.name)),
-);
+    [array[i], array[random]] = [array[random], array[i]];
+  }
+}
