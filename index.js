@@ -1,60 +1,31 @@
-// closure: A function defined inside another function,
-//          the inner function has access to the variables
-//          and scope of the outer function.
-//          Allow for private variables and state maintenance
+// setTimeout(): function in javascript that allows you to schedule
+//              the execution of a function after a set amount of time(milliseconds)
+//              Time are approximate (varies based on the workload of the javascript runtime env.)
+//
+//              setTimeout(callback, delay);
 
-function outer() {
-  let message = "Hello";
-  function inner() {
-    console.log(message);
-  }
-  inner();
+function sayHello() {
+  console.log("Hello after 3 sec");
 }
-outer();
+
+setTimeout(sayHello, 3000);
 
 // Example 2:
 
-function createCounter() {
-  let count = 0;
-  function increment() {
-    count++;
-    console.log("Count increased to:", count);
-  }
-  function getCount() {
-    return count;
-  }
-  return { increment, getCount };
+let timeoutId = setTimeout(() => {
+  console.log("Hello after 3");
+}, 3000);
+
+//Example 3:
+// clearTimeout(): can cancels timeout before it triggers.
+clearTimeout(timeoutId);
+
+// Example 4:
+function startTimer() {
+  timeoutId = setTimeout(() => console.log("chirag after 3"), 3000);
+  console.log("STARTED");
 }
-
-const counter = createCounter();
-
-counter.increment();
-counter.increment();
-counter.increment();
-
-console.log(`the current count is ${counter.getCount()}`);
-
-// Example 3:
-
-function createGame() {
-  let score = 0;
-
-  function increaseScore(points) {
-    score += points;
-    console.log(`+${points}pts`);
-  }
-  function decreaseScore(points) {
-    score -= points;
-    console.log(`-${points}pts`);
-  }
-  function getScore() {
-    return score;
-  }
-  return { increaseScore, decreaseScore, getScore };
+function clearTimer() {
+  clearTimeout(timeoutId);
+  console.log("CLEARED");
 }
-
-const game = createGame();
-game.increaseScore(5);
-game.increaseScore(7);
-game.decreaseScore(5);
-console.log("the final score is:", game.getScore());
