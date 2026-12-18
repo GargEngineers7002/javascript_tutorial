@@ -1,31 +1,18 @@
-// setTimeout(): function in javascript that allows you to schedule
-//              the execution of a function after a set amount of time(milliseconds)
-//              Time are approximate (varies based on the workload of the javascript runtime env.)
-//
-//              setTimeout(callback, delay);
+// Digital clock program
+function updateClock() {
+  const now = new Date();
 
-function sayHello() {
-  console.log("Hello after 3 sec");
+  let hours = now.getHours();
+  const meridiem = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12 || 12;
+  hours = hours.toString().padStart(2, 0);
+
+  const minutes = now.getMinutes().toString().padStart(2, 0);
+  const seconds = now.getSeconds().toString().padStart(2, 0);
+
+  const timeStamp = `${hours}:${minutes}:${seconds} ${meridiem}`;
+  document.getElementById("clock").textContent = timeStamp;
 }
 
-setTimeout(sayHello, 3000);
-
-// Example 2:
-
-let timeoutId = setTimeout(() => {
-  console.log("Hello after 3");
-}, 3000);
-
-//Example 3:
-// clearTimeout(): can cancels timeout before it triggers.
-clearTimeout(timeoutId);
-
-// Example 4:
-function startTimer() {
-  timeoutId = setTimeout(() => console.log("chirag after 3"), 3000);
-  console.log("STARTED");
-}
-function clearTimer() {
-  clearTimeout(timeoutId);
-  console.log("CLEARED");
-}
+updateClock();
+setInterval(updateClock);
