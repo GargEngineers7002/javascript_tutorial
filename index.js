@@ -1,69 +1,14 @@
-// Calculator Program
+// DOM: Document Object Model
+//     Object{} that represents the page you see in the browser
+//     and provides you with an api to interact with it.
+//     Web browser constructs the DOM when it loads an HTML Document
+//     and structures all the elements in a tree-like representation.
+//     Javascript can access DOM dynamically
+//     change the content, structure and style of a web page.
 
-const display = document.getElementById("display");
-function appendToDisplay(input) {
-  display.value += input;
-}
+console.log(document);
+console.dir(document);
 
-function clearDisplay() {
-  display.value = "";
-}
+document.title = "My Website";
 
-function calculate() {
-  try {
-    display.value = eval(display.value);
-  } catch (error) {
-    console.error(error);
-    display.value = "Error";
-  }
-}
-
-// Better than eval, just not using right now.
-// Also, it could not handle multiple operations(2 + 3 * 4).
-//
-// function calculate() {
-//   const { op1, op2, opn } = parse(display.value);
-//   let result;
-//   switch (opn) {
-//     case "/":
-//       result = op1 / op2;
-//       break;
-//     case "+":
-//       result = op1 + op2;
-//       break;
-//     case "-":
-//       result = op1 - op2;
-//       break;
-//     case "*":
-//       result = op1 * op2;
-//       break;
-//   }
-//   display.value = result;
-// }
-//
-// function parse(input) {
-//   let op1 = "";
-//   let op2 = "";
-//   let opn = "";
-//   let second = false;
-//   for (let i = 0; i < input.length; ++i) {
-//     if (
-//       input[i] == "/" ||
-//       input[i] == "*" ||
-//       input[i] == "-" ||
-//       input[i] == "+"
-//     ) {
-//       opn += input[i];
-//       second = true;
-//     } else {
-//       if (second) {
-//         op2 += input[i];
-//       } else {
-//         op1 += input[i];
-//       }
-//     }
-//   }
-//   op1 = Number(op1);
-//   op2 = Number(op2);
-//   return { op1, op2, opn };
-// }
+document.body.style.backgroundColor = "hsl(0,0%,15%)";
