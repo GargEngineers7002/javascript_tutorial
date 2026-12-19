@@ -1,13 +1,23 @@
-// ES6 Module: An external file that contains reusable code
-//            that can be imported into other javascript files.
-//            Write reusable code for many different apps.
-//            Can contain variables, classes, functions ... and more.
-//            Introduced as part of ECMAScript 2015 update.
+// Synchronous: Sequential(waits for an opertion to complete)
+//
+// Asynchronous: Allows multiple operatoions  to be performed concurrently without waiting
+//               Doesn't block the execution flow and allows the program to continue.
+//               (I/O operations, network requests and fetching data)
+//               Handled with Callbacks, Promises, Async/Await
 
-import { PI, getArea, getCircumference, getVolume } from "./mathUtil.js";
+// func1 is Asynchronous
+function func1(callback) {
+  setTimeout(() => {
+    console.log("Task1");
+    callback();
+  }, 3000);
+}
+function func2() {
+  console.log("Task2");
+  console.log("Task3");
+  console.log("Task4");
+  console.log("Task5");
+}
 
-console.log(PI);
-
-console.log(`${getCircumference(10).toFixed(2)}cm`);
-console.log(`${getArea(10).toFixed(2)}cm^2`);
-console.log(`${getVolume(10).toFixed(2)}cm^3`);
+console.log("Synchronous Execution");
+func1(func2);
