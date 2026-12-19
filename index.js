@@ -1,51 +1,13 @@
-// Stopwatch Program
+// ES6 Module: An external file that contains reusable code
+//            that can be imported into other javascript files.
+//            Write reusable code for many different apps.
+//            Can contain variables, classes, functions ... and more.
+//            Introduced as part of ECMAScript 2015 update.
 
-let intervalId = null;
-let display = document.getElementById("display");
-let startTime = 0;
-let elapsedTime = 0;
-let isRunning = false;
+import { PI, getArea, getCircumference, getVolume } from "./mathUtil.js";
 
-function start() {
-  if (!isRunning) {
-    startTime = Date.now() - elapsedTime;
-    intervalId = setInterval(update, 10);
-    isRunning = true;
-  }
-}
+console.log(PI);
 
-function stop() {
-  if (isRunning) {
-    isRunning = false;
-    elapsedTime = Date.now() - startTime;
-    clearInterval(intervalId);
-  }
-}
-
-function reset() {
-  if (isRunning) {
-    isRunning = false;
-    clearInterval(intervalId);
-  }
-  startTime = 0;
-  elapsedTime = 0;
-  display.textContent = `00:00:00:00`;
-}
-
-function update() {
-  let currentTime = Date.now();
-  elapsedTime = currentTime - startTime;
-  let hours = Math.floor(elapsedTime / (1000 * 60 * 60))
-    .toString()
-    .padStart(2, "0");
-  let minutes = Math.floor((elapsedTime / (1000 * 60)) % 60)
-    .toString()
-    .padStart(2, "0");
-  let seconds = Math.floor((elapsedTime / 1000) % 60)
-    .toString()
-    .padStart(2, "0");
-  let milliseconds = Math.floor((elapsedTime % 1000) / 10)
-    .toString()
-    .padStart(2, "0");
-  display.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
-}
+console.log(`${getCircumference(10).toFixed(2)}cm`);
+console.log(`${getArea(10).toFixed(2)}cm^2`);
+console.log(`${getVolume(10).toFixed(2)}cm^3`);
