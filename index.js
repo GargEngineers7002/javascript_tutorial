@@ -1,28 +1,69 @@
-// Error: An object created to represent a problem
-//       Occurs often with user input or establishing a connection
-//       Like: Network Error, Security Error, Promise Rejection
-//
-//       try{}: Encloses code that may throw an error
-//       catch{}: Catches the error thrown in the try block
-//       finally{}: Executes code after try and catch, regardless of the result
-//                  ex. closing a connection, cleaning up resources, etc.
+// Calculator Program
 
-try {
-  const divident = Number(window.prompt(" Enter a divident: "));
-  const divisor = Number(window.prompt(" Enter a divisor: "));
-
-  if (divisor == 0) {
-    throw new Error("You can't divide by 0");
-  }
-
-  if (isNaN(divident) || isNaN(divisor)) {
-    throw new Error("Values must be a number");
-  }
-
-  const result = divident / divisor;
-  console.log(result);
-} catch (error) {
-  console.error(error);
+const display = document.getElementById("display");
+function appendToDisplay(input) {
+  display.value += input;
 }
 
-console.log("You have reached the end");
+function clearDisplay() {
+  display.value = "";
+}
+
+function calculate() {
+  try {
+    display.value = eval(display.value);
+  } catch (error) {
+    console.error(error);
+    display.value = "Error";
+  }
+}
+
+// Better than eval, just not using right now.
+// Also, it could not handle multiple operations(2 + 3 * 4).
+//
+// function calculate() {
+//   const { op1, op2, opn } = parse(display.value);
+//   let result;
+//   switch (opn) {
+//     case "/":
+//       result = op1 / op2;
+//       break;
+//     case "+":
+//       result = op1 + op2;
+//       break;
+//     case "-":
+//       result = op1 - op2;
+//       break;
+//     case "*":
+//       result = op1 * op2;
+//       break;
+//   }
+//   display.value = result;
+// }
+//
+// function parse(input) {
+//   let op1 = "";
+//   let op2 = "";
+//   let opn = "";
+//   let second = false;
+//   for (let i = 0; i < input.length; ++i) {
+//     if (
+//       input[i] == "/" ||
+//       input[i] == "*" ||
+//       input[i] == "-" ||
+//       input[i] == "+"
+//     ) {
+//       opn += input[i];
+//       second = true;
+//     } else {
+//       if (second) {
+//         op2 += input[i];
+//       } else {
+//         op1 += input[i];
+//       }
+//     }
+//   }
+//   op1 = Number(op1);
+//   op2 = Number(op2);
+//   return { op1, op2, opn };
+// }
