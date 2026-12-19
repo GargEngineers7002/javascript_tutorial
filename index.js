@@ -1,18 +1,51 @@
-// Digital clock program
-function updateClock() {
-  const now = new Date();
+// Stopwatch Program
 
-  let hours = now.getHours();
-  const meridiem = hours >= 12 ? "PM" : "AM";
-  hours = hours % 12 || 12;
-  hours = hours.toString().padStart(2, 0);
+let intervalId = null;
+let display = document.getElementById("display");
+let startTime = 0;
+let elapsedTime = 0;
+let isRunning = false;
 
-  const minutes = now.getMinutes().toString().padStart(2, 0);
-  const seconds = now.getSeconds().toString().padStart(2, 0);
-
-  const timeStamp = `${hours}:${minutes}:${seconds} ${meridiem}`;
-  document.getElementById("clock").textContent = timeStamp;
+function start() {
+  if (!isRunning) {
+    startTime = Date.now() - elapsedTime;
+    intervalId = setInterval(update, 10);
+    isRunning = true;
+  }
 }
 
-updateClock();
-setInterval(updateClock);
+function stop() {
+  if (isRunning) {
+    isRunning = false;
+    elapsedTime = Date.now() - startTime;
+    clearInterval(intervalId);
+  }
+}
+
+function reset() {
+  if (isRunning) {
+    isRunning = false;
+    clearInterval(intervalId);
+  }
+  startTime = 0;
+  elapsedTime = 0;
+  display.textContent = `00:00:00:00`;
+}
+
+function update() {
+  let currentTime = Date.now();
+  elapsedTime = currentTime - startTime;
+  let hours = Math.floor(elapsedTime / (1000 * 60 * 60))
+    .toString()
+    .padStart(2, "0");
+  let minutes = Math.floor((elapsedTime / (1000 * 60)) % 60)
+    .toString()
+    .padStart(2, "0");
+  let seconds = Math.floor((elapsedTime / 1000) % 60)
+    .toString()
+    .padStart(2, "0");
+  let milliseconds = Math.floor((elapsedTime % 1000) / 10)
+    .toString()
+    .padStart(2, "0");
+  display.textContent = `${hours}:${minutes}:${seconds}:${milliseconds}`;
+}
