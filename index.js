@@ -1,78 +1,63 @@
-// element selector: Method used to target and manipulate HTML elements
-//                  They allow you to select one or multiple HTML elements
-//                  from the DOM(Document Object Model)
+// DOM Navigation: The process of navigating through the structure of an
+//                 HTMl document using JavaSscript
 //
-// 1. document.getElementById() // Element or Null
-// 2. document.getElementsByClassName() // HTML Collection
-// 3. document.getElementsByTagName() // HTML Collection
-// 4. document.querySelector() // First Element or Null
-// 5. document.querySelectorAll() // NODELIST
+// .firstElementChild
+// .lastElementChild
+// .nextElementSibling
+// .previousElementSibling
+// .parentElement
+// .children
 
-const myHeading = document.getElementById("my_heading");
-myHeading.style.backgroundColor = "yellow";
-myHeading.style.textAlign = "center";
+// --------------.firstElementChild--------------
+let element = document.getElementById("fruits");
+let lastBorn = element.firstElementChild;
+lastBorn.style.backgroundColor = "yellow";
 
-console.log(myHeading);
+let ulElements = document.querySelectorAll("ul");
 
-let fruits = document.getElementsByClassName("fruits");
-
-console.log(fruits);
-
-fruits[0].style.backgroundColor = "red";
-fruits[1].style.backgroundColor = "orange";
-
-for (let fruit of fruits) {
-  fruit.style.backgroundColor = "blue";
-}
-
-// does not have forEach() and throws an error
-// fruits.forEach();
-// Instead maybe convert it to an Array first.
-Array.from(fruits).forEach((fruit) => {
-  fruit.style.backgroundColor = "green";
+ulElements.forEach((ulElement) => {
+  ulElement.firstElementChild.style.backgroundColor = "purple";
 });
 
-const h4Elements = document.getElementsByTagName("h4");
-const liElements = document.getElementsByTagName("li");
+// -------------------.lastElementChild-------------------
+element = document.getElementById("fruits");
+lastBorn = element.lastElementChild;
+lastBorn.style.backgroundColor = "yellow";
 
-console.log(h4Elements);
+ulElements = document.querySelectorAll("ul");
 
-for (let h4Element of h4Elements) {
-  h4Element.style.backgroundColor = "blue";
-}
-// OR
-Array.from(h4Elements).forEach((h4Element) => {
-  h4Element.style.backgroundColor = "blue";
+ulElements.forEach((ulElement) => {
+  ulElement.lastElementChild.style.backgroundColor = "teal";
 });
 
-for (let liElement of liElements) {
-  liElement.style.backgroundColor = "lightgreen";
-}
-// OR
-Array.from(liElements).forEach((liElement) => {
-  liElement.style.backgroundColor = "lightgreen";
-});
+// ---------------.nextElementSibling---------------.
+element = document.getElementById("apple");
+let nextSibling = element.nextElementSibling;
+nextSibling.style.backgroundColor = "lightblue";
 
-// Query Selector: Select the first element by class or tag
+element = document.getElementById("fruits");
+nextSibling = element.nextElementSibling;
+nextSibling.style.backgroundColor = "pink";
 
-// For class: Name should begin with a "."
-let element = document.querySelector(".fruits");
-element.style.backgroundColor = "purple";
+// -------------.previousElementSibling--------------
+element = document.getElementById("ice cream");
+let previousSibling = element.previousElementSibling;
+previousSibling.style.backgroundColor = "lightblue";
 
-// For tag:
-element = document.querySelector("h4");
-element.style.backgroundColor = "purple";
+element = document.getElementById("vegetables");
+previousSibling = element.previousElementSibling;
+previousSibling.style.backgroundColor = "deeppink";
 
-// querySelectorAll(): Just for getting the array which works on both:
-// For class:
-fruits = document.querySelectorAll(".fruits");
-fruits[0].style.backgroundColor = "teal";
+// -------------.parentElement----------------
+element = document.getElementById("cake");
+let parent = element.parentElement;
+parent.style.backgroundColor = "coral";
 
-// For tags:
-let foods = document.querySelectorAll("li");
-foods[0].style.backgroundColor = "teal";
+// ---------------.children-----------------------
+element = document.getElementById("desserts");
+let children = element.children;
+console.log(children); // HTML Collection
 
-// NODELIST does have a forEach() Method
-foods.forEach((food) => {
-  food.style.backgroundColor = "yellow";
+Array.from(children).forEach((child) => {
+  child.style.backgroundColor = "cyan";
 });
