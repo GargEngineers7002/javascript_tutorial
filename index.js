@@ -1,63 +1,51 @@
-// DOM Navigation: The process of navigating through the structure of an
-//                 HTMl document using JavaSscript
+// Add and Change the HTML Elements using javascript
 //
-// .firstElementChild
-// .lastElementChild
-// .nextElementSibling
-// .previousElementSibling
-// .parentElement
-// .children
+// ==========================Example 1:=================================
 
-// --------------.firstElementChild--------------
-let element = document.getElementById("fruits");
-let lastBorn = element.firstElementChild;
-lastBorn.style.backgroundColor = "yellow";
+// Step 1: create the HTML Element
+let newH1 = document.createElement("h1");
+// Step 2: add attributes and properties
+newH1.textContent = "hi, this is chirag";
+newH1.id = "myH1";
+newH1.style.color = "tomato";
+newH1.style.textAlign = "center";
+// Step 3: Append element to DOM
+// document.body.append(newH1);
+// document.body.prepend(newH1);
+document.getElementById("box1").append(newH1);
+// document.getElementById("box1").prepend(newH1);
 
-let ulElements = document.querySelectorAll("ul");
+// const box2 = document.getElementById("box2");
+// document.body.insertBefore(newH1, box2);
 
-ulElements.forEach((ulElement) => {
-  ulElement.firstElementChild.style.backgroundColor = "purple";
-});
+// let boxes = document.querySelectorAll(".box");
+// document.body.insertBefore(newH1, boxes[3]);
 
-// -------------------.lastElementChild-------------------
-element = document.getElementById("fruits");
-lastBorn = element.lastElementChild;
-lastBorn.style.backgroundColor = "yellow";
+// Remove the HTML Element
+document.getElementById("box1").removeChild(newH1);
 
-ulElements = document.querySelectorAll("ul");
+// =================Example 2:===================
 
-ulElements.forEach((ulElement) => {
-  ulElement.lastElementChild.style.backgroundColor = "teal";
-});
+// STEP 1: Create the Elements:
+const newListItem = document.createElement("li");
 
-// ---------------.nextElementSibling---------------.
-element = document.getElementById("apple");
-let nextSibling = element.nextElementSibling;
-nextSibling.style.backgroundColor = "lightblue";
+// STEP 2: Add attributes
+newListItem.textContent = "coconut";
+newListItem.id = "coconut";
+newListItem.style.fontWeight = "bold";
+newListItem.style.backgroundColor = "lightgreen";
 
-element = document.getElementById("fruits");
-nextSibling = element.nextElementSibling;
-nextSibling.style.backgroundColor = "pink";
+// STEP 3: Append Element to DOM
+// document.body.append(newListItem);
+// document.body.prepend(newListItem);
+// document.getElementById("fruits").append(newListItem);
+// document.getElementById("fruits").prepend(newListItem);
 
-// -------------.previousElementSibling--------------
-element = document.getElementById("ice cream");
-let previousSibling = element.previousElementSibling;
-previousSibling.style.backgroundColor = "lightblue";
+// let orange = document.getElementById("orange");
+// document.getElementById("fruits").insertBefore(newListItem, orange);
 
-element = document.getElementById("vegetables");
-previousSibling = element.previousElementSibling;
-previousSibling.style.backgroundColor = "deeppink";
+let fruits = document.querySelectorAll("#fruits li");
+document.getElementById("fruits").insertBefore(newListItem, fruits[2]);
 
-// -------------.parentElement----------------
-element = document.getElementById("cake");
-let parent = element.parentElement;
-parent.style.backgroundColor = "coral";
-
-// ---------------.children-----------------------
-element = document.getElementById("desserts");
-let children = element.children;
-console.log(children); // HTML Collection
-
-Array.from(children).forEach((child) => {
-  child.style.backgroundColor = "cyan";
-});
+// Remove the HTML Element
+document.getElementById("fruits").removeChild(newListItem);
