@@ -1,36 +1,48 @@
 // eventListener: Listens for specific events to create interacive web pages
-//                events: clicks, mouseover, mouseout.
-//                .addEventListener(event, callback);
+//                events: keydown, keyup
+//                document.addEventListener(event, callback);
 
 const box = document.getElementById("myBox");
-const btn = document.getElementById("myButton");
+const moveamout = 10;
+let x = 0;
+let y = 0;
+const pressedKeys = new Set();
 
-box.addEventListener("click", (event) => {
-  event.target.style.backgroundColor = "tomato";
-  event.target.textContent = "OUCH! 🤕";
+document.addEventListener("keydown", (event) => {
+  if (event.key.startsWith("Arrow")) {
+    event.preventDefault();
+    if (pressedKeys.size === 0) {
+      box.textContent = "😲";
+      box.style.backgroundColor = "tomato";
+    }
+    pressedKeys.add(event.key);
+
+    switch (event.key) {
+      case "ArrowUp":
+        y -= moveamout;
+        break;
+      case "ArrowDown":
+        y += moveamout;
+        break;
+      case "ArrowRight":
+        x += moveamout;
+        break;
+      case "ArrowLeft":
+        x -= moveamout;
+        break;
+    }
+    box.style.top = `${y}px`;
+    box.style.left = `${x}px`;
+  }
 });
 
-box.addEventListener("mouseover", (event) => {
-  event.target.style.backgroundColor = "yellow";
-  event.target.textContent = "Don't do it 😲";
-});
+document.addEventListener("keyup", (event) => {
+  if (event.key.startsWith("Arrow")) {
+    pressedKeys.delete(event.key);
 
-box.addEventListener("mouseout", (event) => {
-  event.target.style.backgroundColor = "lightgreen";
-  event.target.textContent = "Click Me 😄";
-});
-
-btn.addEventListener("click", (event) => {
-  box.style.backgroundColor = "tomato";
-  box.textContent = "OUCH! 🤕";
-});
-
-btn.addEventListener("mouseover", (event) => {
-  box.style.backgroundColor = "yellow";
-  box.textContent = "Don't do it 😲";
-});
-
-btn.addEventListener("mouseout", (event) => {
-  box.style.backgroundColor = "lightgreen";
-  box.textContent = "Click Me 😄";
+    if (pressedKeys.size === 0) {
+      box.textContent = "😄";
+      box.style.backgroundColor = "lightblue";
+    }
+  }
 });
