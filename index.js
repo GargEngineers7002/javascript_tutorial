@@ -1,52 +1,78 @@
-// NodeList: Static collection of HTML elements by (id, class, elements)
-//          Can be created by using querySelectorAll()
-//          Similar to an array, but no (map, filter, reduce)
-//          NodeList won't update to automatically reflect changes.
+// classList: Element property in JavaScript used to interact
+//            with an element's list of classes(css classes)
+//            Allows you to make reusable classes for any elements
+//            accross your webpage.
 
+// add()
+// remove()
+// toggle(Remove if present and Add if not)
+// replace(oldClass, newClass)
+// contains()
+
+const myH1 = document.getElementById("myH1");
+const btn = document.getElementById("btn");
+
+btn.classList.add("enabled");
+btn.classList.remove("enabled");
+
+// btn.addEventListener("mouseover", (event) => {
+//   event.target.classList.add("hover");
+// });
+// btn.addEventListener("mouseout", (event) => {
+//   event.target.classList.remove("hover");
+// });
+//
+// OR
+//
+btn.addEventListener("mouseover", (event) => {
+  event.target.classList.toggle("hover");
+});
+btn.addEventListener("mouseout", (event) => {
+  event.target.classList.toggle("hover");
+});
+
+myH1.classList.add("enabled");
+btn.classList.add("enabled");
+
+myH1.addEventListener("click", (event) => {
+  if (event.target.classList.contains("disabled")) {
+    event.target.textContent += "🤬";
+  } else {
+    event.target.classList.replace("enabled", "disabled");
+  }
+});
+btn.addEventListener("click", (event) => {
+  if (event.target.classList.contains("disabled")) {
+    event.target.textContent += "🤬";
+  } else {
+    event.target.classList.replace("enabled", "disabled");
+  }
+});
+
+// Example 2:
 let btns = document.querySelectorAll(".btns");
 
-// Add properties
-
-btns.forEach((btn) => {
-  btn.style.backgroundColor = "lightgreen";
-  btn.textContent += "😄";
+btns.forEach((btnc) => {
+  btnc.classList.add("enabled");
 });
 
-// click event listener
-btns.forEach((btn) => {
-  btn.addEventListener("click", (event) => {
-    event.target.style.backgroundColor = "tomato";
+btns.forEach((btnc) => {
+  btnc.addEventListener("mouseover", (event) => {
+    event.target.classList.toggle("hover");
+  });
+});
+btns.forEach((btnc) => {
+  btnc.addEventListener("mouseout", (event) => {
+    event.target.classList.toggle("hover");
   });
 });
 
-// mouse over + out event listener
-btns.forEach((btn) => {
-  btn.addEventListener("mouseover", (event) => {
-    event.target.style.backgroundColor = "lightblue";
-  });
-});
-btns.forEach((btn) => {
-  btn.addEventListener("mouseout", (event) => {
-    event.target.style.backgroundColor = "lightgreen";
-  });
-});
-
-//Add an element
-
-const newbtn = document.createElement("button"); //STEP 1
-newbtn.textContent = "Button 5"; //STEP 2
-newbtn.classList = "btns";
-document.body.appendChild(newbtn); //STEP 3
-
-// NodeList is a static collection, hence does not update on its own.
-btns = document.querySelectorAll(".btns");
-
-// Remove an element
-btns.forEach((btn) => {
-  btn.addEventListener("click", (event) => {
-    event.target.remove();
-    // update the NodeList
-    btns = document.querySelectorAll(".btns");
-    console.log(btns);
+btns.forEach((btnc) => {
+  btnc.addEventListener("click", (event) => {
+    if (event.target.classList.contains("disabled")) {
+      event.target.textContent += "🤬";
+    } else {
+      event.target.classList.replace("enabled", "disabled");
+    }
   });
 });

@@ -1,9 +1,29 @@
+#myH1 {
+  font-size: 5rem;
+}
+#btn {
+  font-size: 4rem;
+  margin: 10px;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 15px;
+}
+.enabled {
+  background-color: lightblue;
+  color: white;
+}
+.hover {
+  box-shadow: 0 0 10px black;
+  font-weight: bold;
+}
+.disabled {
+  background-color: grey;
+  color: lightgrey;
+}
 .btns {
   font-size: 4rem;
   margin: 10px;
   border: none;
   border-radius: 5px;
   padding: 10px 15px;
-  background-color: lightblue;
-  color: white;
 }
