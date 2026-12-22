@@ -1,78 +1,49 @@
-// classList: Element property in JavaScript used to interact
-//            with an element's list of classes(css classes)
-//            Allows you to make reusable classes for any elements
-//            accross your webpage.
+// Rock-Paper-Scissors
 
-// add()
-// remove()
-// toggle(Remove if present and Add if not)
-// replace(oldClass, newClass)
-// contains()
+const choices = ["rock", "paper", "scissors"];
+const playerDisplay = document.getElementById("playerDisplay");
+const computerDisplay = document.getElementById("computerDisplay");
+const resultDisplay = document.getElementById("resultDisplay");
+const playerScoreDisplay = document.getElementById("playerScoreDisplay");
+const computerScoreDisplay = document.getElementById("computerScoreDisplay");
+let playerScore = 0;
+let computerScore = 0;
 
-const myH1 = document.getElementById("myH1");
-const btn = document.getElementById("btn");
+function playGame(playerChoice) {
+  const computerChoice = choices[Math.floor(Math.random() * 3)];
+  let result = "";
 
-btn.classList.add("enabled");
-btn.classList.remove("enabled");
-
-// btn.addEventListener("mouseover", (event) => {
-//   event.target.classList.add("hover");
-// });
-// btn.addEventListener("mouseout", (event) => {
-//   event.target.classList.remove("hover");
-// });
-//
-// OR
-//
-btn.addEventListener("mouseover", (event) => {
-  event.target.classList.toggle("hover");
-});
-btn.addEventListener("mouseout", (event) => {
-  event.target.classList.toggle("hover");
-});
-
-myH1.classList.add("enabled");
-btn.classList.add("enabled");
-
-myH1.addEventListener("click", (event) => {
-  if (event.target.classList.contains("disabled")) {
-    event.target.textContent += "🤬";
+  if (playerChoice === computerChoice) {
+    result = "IT'S A TIE";
   } else {
-    event.target.classList.replace("enabled", "disabled");
-  }
-});
-btn.addEventListener("click", (event) => {
-  if (event.target.classList.contains("disabled")) {
-    event.target.textContent += "🤬";
-  } else {
-    event.target.classList.replace("enabled", "disabled");
-  }
-});
-
-// Example 2:
-let btns = document.querySelectorAll(".btns");
-
-btns.forEach((btnc) => {
-  btnc.classList.add("enabled");
-});
-
-btns.forEach((btnc) => {
-  btnc.addEventListener("mouseover", (event) => {
-    event.target.classList.toggle("hover");
-  });
-});
-btns.forEach((btnc) => {
-  btnc.addEventListener("mouseout", (event) => {
-    event.target.classList.toggle("hover");
-  });
-});
-
-btns.forEach((btnc) => {
-  btnc.addEventListener("click", (event) => {
-    if (event.target.classList.contains("disabled")) {
-      event.target.textContent += "🤬";
-    } else {
-      event.target.classList.replace("enabled", "disabled");
+    switch (playerChoice) {
+      case "rock":
+        result = computerChoice === "scissors" ? "YOU WIN!" : "YOU LOSE!";
+        break;
+      case "paper":
+        result = computerChoice === "rock" ? "YOU WIN!" : "YOU LOSE!";
+        break;
+      case "scissors":
+        result = computerChoice === "paper" ? "YOU WIN!" : "YOU LOSE!";
+        break;
     }
-  });
-});
+  }
+
+  playerDisplay.textContent = `Player: ${playerChoice}`;
+  computerDisplay.textContent = `Computer: ${computerChoice}`;
+  resultDisplay.textContent = result;
+
+  resultDisplay.classList.remove("redText", "greenText");
+  switch (result) {
+    case "YOU WIN!":
+      resultDisplay.classList.add("greenText");
+      playerScore++;
+      playerScoreDisplay.textContent = playerScore;
+      break;
+    case "YOU LOSE!":
+      resultDisplay.classList.add("redText");
+      computerScore++;
+      computerScoreDisplay.textContent = computerScore;
+      break;
+  }
+}

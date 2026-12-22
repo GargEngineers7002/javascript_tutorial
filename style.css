@@ -1,29 +1,43 @@
-#myH1 {
-  font-size: 5rem;
-}
-#btn {
-  font-size: 4rem;
-  margin: 10px;
-  border: none;
-  border-radius: 5px;
-  padding: 10px 15px;
-}
-.enabled {
-  background-color: lightblue;
-  color: white;
-}
-.hover {
-  box-shadow: 0 0 10px black;
+body {
+  font-family: Arial, sans-serif;
   font-weight: bold;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.disabled {
-  background-color: grey;
-  color: lightgrey;
+h1 {
+  font-size: 3.5rem;
+  color: darkgrey;
 }
-.btns {
-  font-size: 4rem;
-  margin: 10px;
-  border: none;
-  border-radius: 5px;
-  padding: 10px 15px;
+.choices {
+  margin-bottom: 30px;
+}
+.choices button {
+  font-size: 7.5rem;
+  min-width: 160px;
+  margin: 0 10px;
+  border-radius: 250px;
+  background-color: blueviolet;
+  cursor: pointer;
+  transition: background-color 0.5s ease;
+}
+.choices button:hover {
+  background-color: mediumpurple;
+}
+#playerDisplay,
+#computerDisplay {
+  font-size: 2.5rem;
+}
+#resultDisplay {
+  font-size: 5rem;
+  margin: 30px 0;
+}
+.greenText,
+#playerScoreDisplay {
+  color: greenyellow;
+}
+.redText,
+#computerScoreDisplay {
+  color: red;
 }
