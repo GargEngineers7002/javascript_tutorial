@@ -8,24 +8,15 @@
   </head>
 
   <body>
-    <h1>Rock-Paper-Scissors</h1>
-    <div class="choices">
-      <button onclick="playGame('rock')">👊</button>
-      <button onclick="playGame('paper')">🖐️</button>
-      <button onclick="playGame('scissors')">✌️</button>
-    </div>
-
-    <div id="playerDisplay">Player:</div>
-    <div id="computerDisplay">Computer:</div>
-    <div id="resultDisplay"></div>
-
-    <div class="ScoreDisplay">
-      Player Score:
-      <span id="playerScoreDisplay">0</span>
-    </div>
-    <div class="ScoreDisplay">
-      Computer Score:
-      <span id="computerScoreDisplay">0</span>
+    <div class="slider">
+      <div class="slides">
+        <img class="slide" src="mayback.jpg" alt="Image #1" />
+        <img class="slide" src="mayback1.jpg" alt="Image #2" />
+        <img class="slide" src="mayback2.jpg" alt="Image #3" />
+        <img class="slide" src="mayback3.jpg" alt="Image #4" />
+      </div>
+      <button class="prev" onclick="prevSlide()">&#10094</button>
+      <button class="next" onclick="nextSlide()">&#10095</button>
     </div>
     <!-- removed the type="module" because -->
     <!-- it isolate index.js into its own module -->

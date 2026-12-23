@@ -1,49 +1,38 @@
-// Rock-Paper-Scissors
+// Image Slider
 
-const choices = ["rock", "paper", "scissors"];
-const playerDisplay = document.getElementById("playerDisplay");
-const computerDisplay = document.getElementById("computerDisplay");
-const resultDisplay = document.getElementById("resultDisplay");
-const playerScoreDisplay = document.getElementById("playerScoreDisplay");
-const computerScoreDisplay = document.getElementById("computerScoreDisplay");
-let playerScore = 0;
-let computerScore = 0;
+const slides = document.querySelectorAll(".slides img");
+let slideIndex = 0;
+let intervalId = null;
 
-function playGame(playerChoice) {
-  const computerChoice = choices[Math.floor(Math.random() * 3)];
-  let result = "";
+// initializeSlider();
+document.addEventListener("DOMContentLoaded", initializeSlider);
 
-  if (playerChoice === computerChoice) {
-    result = "IT'S A TIE";
-  } else {
-    switch (playerChoice) {
-      case "rock":
-        result = computerChoice === "scissors" ? "YOU WIN!" : "YOU LOSE!";
-        break;
-      case "paper":
-        result = computerChoice === "rock" ? "YOU WIN!" : "YOU LOSE!";
-        break;
-      case "scissors":
-        result = computerChoice === "paper" ? "YOU WIN!" : "YOU LOSE!";
-        break;
-    }
+function initializeSlider() {
+  if (slides.length > 0) {
+    slides[slideIndex].classList.add("displaySlide");
+    intervalId = setInterval(nextSlide, 5000);
   }
+}
 
-  playerDisplay.textContent = `Player: ${playerChoice}`;
-  computerDisplay.textContent = `Computer: ${computerChoice}`;
-  resultDisplay.textContent = result;
-
-  resultDisplay.classList.remove("redText", "greenText");
-  switch (result) {
-    case "YOU WIN!":
-      resultDisplay.classList.add("greenText");
-      playerScore++;
-      playerScoreDisplay.textContent = playerScore;
-      break;
-    case "YOU LOSE!":
-      resultDisplay.classList.add("redText");
-      computerScore++;
-      computerScoreDisplay.textContent = computerScore;
-      break;
+function showSlide(index) {
+  if (index >= slides.length) {
+    index = slideIndex = 0;
+  } else if (index < 0) {
+    index = slideIndex = slides.length - 1;
   }
+  slides.forEach((slide) => {
+    slide.classList.remove("displaySlide");
+  });
+  slides[index].classList.add("displaySlide");
+}
+
+function prevSlide() {
+  clearInterval(intervalId);
+  slideIndex--;
+  showSlide(slideIndex);
+}
+
+function nextSlide() {
+  slideIndex++;
+  showSlide(slideIndex);
 }
