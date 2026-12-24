@@ -1,38 +1,55 @@
-// Image Slider
+// Callback Hell: Situation in Javascript where callbacks
+//                are nested within other callbacks to the degree
+//                where it is difficult to read code.
+//                Old pattern to handle asynchronous functions.
+//                Use Promises + async/await to avoid Callback Hell.
 
-const slides = document.querySelectorAll(".slides img");
-let slideIndex = 0;
-let intervalId = null;
-
-// initializeSlider();
-document.addEventListener("DOMContentLoaded", initializeSlider);
-
-function initializeSlider() {
-  if (slides.length > 0) {
-    slides[slideIndex].classList.add("displaySlide");
-    intervalId = setInterval(nextSlide, 5000);
-  }
+function task1(callback) {
+  setTimeout(() => {
+    console.log(`Task 1 complete`);
+    callback();
+  }, 2000);
+}
+function task2(callback) {
+  setTimeout(() => {
+    console.log(`Task 2 complete`);
+    callback();
+  }, 1000);
+}
+function task3(callback) {
+  setTimeout(() => {
+    console.log(`Task 3 complete`);
+    callback();
+  }, 3000);
+}
+function task4(callback) {
+  setTimeout(() => {
+    console.log(`Task 4 complete`);
+    callback();
+  }, 4000);
+}
+function task5(callback) {
+  setTimeout(() => {
+    console.log(`Task 5 complete`);
+    callback();
+  }, 1500);
 }
 
-function showSlide(index) {
-  if (index >= slides.length) {
-    index = slideIndex = 0;
-  } else if (index < 0) {
-    index = slideIndex = slides.length - 1;
-  }
-  slides.forEach((slide) => {
-    slide.classList.remove("displaySlide");
+// task1();
+// task2();
+// task3();
+// task4();
+// task5();
+// console.log(`All tasks are complete`);
+
+task1(() => {
+  task2(() => {
+    task3(() => {
+      task4(() => {
+        task5(() => {
+          console.log(`All tasks are complete`);
+        });
+      });
+    });
   });
-  slides[index].classList.add("displaySlide");
-}
-
-function prevSlide() {
-  clearInterval(intervalId);
-  slideIndex--;
-  showSlide(slideIndex);
-}
-
-function nextSlide() {
-  slideIndex++;
-  showSlide(slideIndex);
-}
+});
