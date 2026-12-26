@@ -1,81 +1,87 @@
-// Async/Await: Async: makes a function return a Promise
-//              Await: makes an async function wait for a promise
+// JSON: (JavaScript Object Notation) data-interchange format
+//        Used for exchanging data between a server and a web application
+//        JSON files {key: value} OR [value1,value2,value3]
 //
-//              Allows you to write asynchronous code in a synchronous manner
-//              Async doesn't have resolve or reject parameters
-//              Everything after await is placed in an event queue.
+//        JSON.stringify(): to convert JS object to JS string
+//        JSON.parse(): to convert JS string to JS object
 
-function walkDog() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      let walked = true;
-      if (walked) {
-        resolve(`you walk the 🐕`);
-      } else {
-        reject("you did not walk the 🐕");
-      }
-    }, 1500);
-  });
-}
-function cleaKitchen() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      let cleaned = false;
-      if (cleaned) {
-        resolve(`Clean the Kitchen 🧹`);
-      } else {
-        reject("You did not Clean the Kitchen 🧹");
-      }
-    }, 2500);
-  });
-}
-function takeOutTrash() {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      let took = true;
-      if (took) {
-        resolve(`Take out trash ♻️`);
-      } else {
-        reject("You did not Take out trash ♻️");
-      }
-    }, 500);
-  });
-}
+const names = ["Chirag", "Spongbob", "Patrick", "Sandy", "Squidward"];
 
-// Promise Chaining Method.
+const jsonString = JSON.stringify(names);
+
+console.log(names);
+console.log(jsonString);
+
+const person = {
+  name: "Spongebob",
+  age: 30,
+  isEmployed: true,
+  hobbies: ["Jellyfishing", "karate", "cooking"],
+};
+
+const jsonPersonString = JSON.stringify(person);
+
+console.log(person);
+console.log(jsonPersonString);
+
+const people = [
+  {
+    name: "Spongebob",
+    age: 30,
+    isEmployed: true,
+  },
+  {
+    name: "Patrick",
+    age: 34,
+    isEmployed: false,
+  },
+  {
+    name: "Squidward",
+    age: 50,
+    isEmployed: true,
+  },
+  {
+    name: "Sandy",
+    age: 27,
+    isEmployed: false,
+  },
+];
+
+const jsonPeopleString = JSON.stringify(people);
+
+console.log(people);
+console.log(jsonPeopleString);
+
+// JSON.parse();
+
+const parsedNames = JSON.parse(jsonString);
+const parsedPerson = JSON.parse(jsonPersonString);
+const parsedPeople = JSON.parse(jsonPeopleString);
+
+console.log(parsedNames);
+console.log(parsedPerson);
+console.log(parsedPeople);
+
+// fetch() function
+
+// What response.json() actually does under the hood
+// It's a built-in shortcut for two steps:
 //
-// walkDog()
-//   .then((value) => {
-//     console.log(value);
-//     return cleaKitchen();
-//   })
-//   .then((value) => {
-//     console.log(value);
-//     return takeOutTrash();
-//   })
-//   .then((value) => {
-//     console.log(value);
-//     console.log("You finished all the tasks!");
-//   })
-//   .catch((value) => console.error(value));
+// Reads the byte stream from response.body to completion and decodes it as a UTF-8 string.
+//
+// Calls JSON.parse() on that string to turn it into a real JavaScript object or array.
 
-// Async/Await Method
+fetch("person.json")
+  .then((response) => response.json())
+  .then((value) => console.log(value))
+  .catch((err) => console.log(err));
 
-async function doChores() {
-  try {
-    const walkDogResult = await walkDog();
-    console.log(walkDogResult);
+fetch("people.json")
+  .then((response) => response.json())
+  .then((value) => console.log(value))
+  .catch((err) => console.log(err));
 
-    const cleaKitchenResult = await cleaKitchen();
-    console.log(cleaKitchenResult);
-
-    const takeOutTrashResult = await takeOutTrash();
-    console.log(takeOutTrashResult);
-
-    console.log("You finished all the chores");
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-doChores();
+fetch("names.json")
+  .then((response) => response.json())
+  .then((value) => console.log(value))
+  .catch((err) => console.log(err));
